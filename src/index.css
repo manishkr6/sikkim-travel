@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "DM Sans", sans-serif;
+    background-color: #0c1118;
+    color: #e8e4dc;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #2e8b2e;
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0c1118;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2e8b2e;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .section-heading {
+    @apply font-display text-4xl md:text-5xl lg:text-6xl text-white leading-tight;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-forest-500 hover:bg-forest-400 text-white px-6 py-3 rounded-full font-body font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-forest-500/30;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-forest-500 text-forest-400 hover:bg-forest-500 hover:text-white px-6 py-3 rounded-full font-body font-medium transition-all duration-300;
+  }
+
+  .card-glass {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-forest-400 to-gold-400 bg-clip-text text-transparent;
+  }
+
+  .noise-overlay::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+}
+
+/* Custom Leaflet overrides */
+.leaflet-container {
+  background: #1a2332 !important;
+  border-radius: 1rem;
+}
+
+/* Hero gradient mesh */
+.hero-bg {
+  background:
+    radial-gradient(
+      ellipse at 20% 50%,
+      rgba(46, 139, 46, 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(232, 168, 32, 0.08) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 60% 80%,
+      rgba(46, 139, 46, 0.1) 0%,
+      transparent 50%
+    ),
+    #0c1118;
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 400ms,
+    transform 400ms;
+}
+
+/* Place card hover */
+.place-card:hover .place-card-overlay {
+  opacity: 1;
+}
+
+.place-card:hover img {
+  transform: scale(1.08);
+}
